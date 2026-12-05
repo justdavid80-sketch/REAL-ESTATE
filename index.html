@@ -122,11 +122,20 @@ footer p{margin-bottom:6px}
 .tcard .who b{display:block}.tcard .who small{color:var(--sub)}
 .tcard .ctag{align-self:flex-start;background:#f1ecff;color:var(--violet);font-weight:700;font-size:.78rem;padding:3px 10px;border-radius:999px}
 .tnote{text-align:center;font-size:.8rem;color:var(--sub);margin-top:14px}
-.thanks{margin-top:18px;background:#ecfdf3;border:2px solid var(--green);border-radius:14px;padding:16px;text-align:center}
-.thanks b{display:block;font-size:1.05rem;margin-bottom:4px}
-.thanks p{font-size:.9rem;color:var(--sub);margin-bottom:12px}
-.dl{display:block;background:var(--green);color:#fff;text-decoration:none;font-weight:800;padding:13px;border-radius:12px}
+.ty{background:radial-gradient(circle at 50% 0%,#2b1a75,#140b33 75%);color:#fff;text-align:center}
+.ty .tick{width:76px;height:76px;border-radius:50%;background:var(--green);display:grid;place-items:center;font-size:2.4rem;margin:0 auto 16px;box-shadow:0 0 40px -6px rgba(22,163,74,.7)}
+.ty h2{color:var(--gold)}
+.ty .lead{color:var(--ondark);margin:8px auto 24px;max-width:560px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:0 auto 24px;text-align:left}
+.steps div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
+.steps b{display:block;color:var(--gold);margin-bottom:4px}
+.steps span{font-size:.92rem;color:var(--ondark)}
+.ty .acts{display:grid;gap:12px;max-width:420px;margin:0 auto}
+.dl,.wab{display:block;color:#fff;text-decoration:none;font-weight:800;padding:14px;border-radius:12px}
+.dl{background:linear-gradient(135deg,var(--amber2),var(--amber))}.wab{background:#25d366}
+.ty .fine{color:var(--ondark)}
 @media(max-width:820px){
+  .steps{grid-template-columns:1fr}
   .tcards{grid-template-columns:1fr}
   .hero-grid,.mentor,.ba-grid{grid-template-columns:1fr}
   .grid3,.aud-grid{grid-template-columns:1fr}
@@ -349,12 +358,25 @@ footer p{margin-bottom:6px}
       </select>
       <button class="gbtn" type="submit"><span class="livetag">● FREE</span><b>నా FREE చెక్‌లిస్ట్ పంపండి →</b><small>WhatsApp ఓపెన్ అవుతుంది</small></button>
       <p class="fine">మీ నంబర్ ఎవరికీ ఇవ్వము. స్పామ్ ఉండదు.</p>
-      <div class="thanks" id="thanks" hidden>
-        <b>✅ ధన్యవాదాలు!</b>
-        <p>WhatsApp లో సందేశం పంపండి. చెక్‌లిస్ట్ ఇక్కడ కూడా డౌన్‌లోడ్ చేసుకోవచ్చు 👇</p>
-        <a class="dl" href="checklist.pdf" download="12-Point-Plot-Safety-Check.pdf">⬇️ చెక్‌లిస్ట్ PDF డౌన్‌లోడ్ చేయండి</a>
-      </div>
     </form>
+  </div>
+</section>
+
+<section class="ty" id="thankyou" hidden>
+  <div class="wrap">
+    <div class="tick">✓</div>
+    <h2>ధన్యవాదాలు! 🙏</h2>
+    <p class="lead">మీ వివరాలు అందాయి. ఇప్పుడు ఈ 3 పనులు చేయండి:</p>
+    <div class="steps">
+      <div><b>1. WhatsApp లో సందేశం పంపండి</b><span>తెరుచుకున్న WhatsApp లో "Send" నొక్కండి. అప్పుడే మేము మీకు రిప్లై ఇస్తాం.</span></div>
+      <div><b>2. చెక్‌లిస్ట్ డౌన్‌లోడ్ చేసుకోండి</b><span>కింద బటన్ నొక్కి 12-Point Plot Safety Check PDF తీసుకోండి.</span></div>
+      <div><b>3. రేపటి నుండి 7-Day Guide</b><span>రోజుకి ఒక్క WhatsApp మెసేజ్, సులభమైన తెలుగులో.</span></div>
+    </div>
+    <div class="acts">
+      <a class="dl" href="checklist.pdf" download="12-Point-Plot-Safety-Check.pdf">⬇️ చెక్‌లిస్ట్ PDF డౌన్‌లోడ్ చేయండి</a>
+      <a class="wab" id="wa2" href="#">💬 WhatsApp లో మాట్లాడండి</a>
+    </div>
+    <p class="fine" style="margin-top:16px">Dinakar Devi Properties, వెంకటగిరి · 📞 9492637641</p>
   </div>
 </section>
 
@@ -388,12 +410,14 @@ footer p{margin-bottom:6px}
   var WA_NUMBER = "919492637641";
   function link(m){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(m)}
   document.getElementById("wa").href = link("Hi, naaku Free 12-Point Plot Safety Check kavali.");
+  document.getElementById("wa2").href = link("Hi, nenu form fill chesanu. 12-Point Plot Safety Check pampandi.");
+  if(location.hash==="#thankyou"){document.getElementById("thankyou").hidden=false;}
   document.getElementById("f").addEventListener("submit",function(e){
     e.preventDefault();
     var m = "Hi, naaku Free Plot Safety Check kavali.\nPeru: "+n.value+"\nNumber: "+p.value+"\nNenu: "+t.value+(b.value?"\nBudget: "+b.value:"");
     window.open(link(m),"_blank");
-    document.getElementById("thanks").hidden=false;
-    document.getElementById("thanks").scrollIntoView({behavior:"smooth",block:"center"});
+    var ty=document.getElementById("thankyou"); ty.hidden=false;
+    setTimeout(function(){ty.scrollIntoView({behavior:"smooth",block:"start"})},300);
   });
 </script>
 </body>
