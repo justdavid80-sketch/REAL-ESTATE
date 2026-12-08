@@ -42,7 +42,8 @@ h2{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:800}
 .pills span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:6px 14px;border-radius:999px;font-size:.88rem;font-weight:600}
 .hero-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:stretch;max-width:980px;margin:0 auto}
 .herophoto{border-radius:18px;background:linear-gradient(160deg,#3a2278,#c2185b);border:3px solid #fff;overflow:hidden}
-.herophoto img{width:100%;height:100%;min-height:360px;max-height:520px;object-fit:cover;object-position:center 22%;display:block}
+.herophoto{align-self:center}
+.herophoto img{width:100%;height:auto;aspect-ratio:350/321;object-fit:cover;object-position:center;display:block}
 .card{background:#fff;color:var(--ink);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
 .card .join{font-weight:800;font-size:1.1rem;color:var(--indigo);margin-bottom:14px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
@@ -97,7 +98,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 summary{cursor:pointer;font-weight:700}
 details .a{margin-top:8px;color:var(--sub)}
 .mentor{display:grid;grid-template-columns:.7fr 1.3fr;gap:30px;align-items:center;max-width:960px;margin:0 auto}
-.mentor img{width:100%;height:380px;object-fit:cover;object-position:center 22%;border-radius:20px;border:4px solid #fff;box-shadow:var(--shadow)}
+.mentor img{width:100%;height:auto;aspect-ratio:350/321;object-fit:cover;object-position:center;border-radius:20px;border:4px solid #fff;box-shadow:var(--shadow)}
 .mentor .title{color:var(--violet);font-weight:700;margin:2px 0 10px}
 .mlist{margin:12px 0 0 18px;color:var(--sub)}
 .journey{margin-top:14px;font-weight:700;color:var(--indigo);border-left:4px solid var(--amber);padding-left:12px}
@@ -140,8 +141,6 @@ footer p{margin-bottom:6px}
   .hero-grid,.mentor,.ba-grid{grid-template-columns:1fr}
   .grid3,.aud-grid{grid-template-columns:1fr}
   .benefits ul{grid-template-columns:1fr}
-  .herophoto img{min-height:300px;max-height:380px}
-  .mentor img{height:320px}
   section{padding:42px 0}
 }
 </style>
