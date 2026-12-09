@@ -176,6 +176,16 @@ section.dark{background-image:radial-gradient(ellipse at 15% 0%,rgba(22,101,80,.
 @media (max-width:420px){.nav{padding-left:12px;padding-right:12px}.nav .brand-avatar{width:42px;height:42px}.nav .brand{gap:9px}}
 @media (max-width:420px){.nav .brand span{font-size:.86rem;letter-spacing:.04em}.nav .brand span b{letter-spacing:.38em}.nav .btn{padding:9px 12px!important;font-size:.78rem!important}}
 </style>
+<style id="fl-css">
+.fl-fountain{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:60}
+.fl{position:absolute;left:0;top:0;animation:flX var(--t) linear var(--d) infinite}
+.fl i{display:block;font-style:normal;animation:flY var(--t) linear var(--d) infinite}
+.fl u{display:block;text-decoration:none;font-size:var(--s);line-height:1;margin:-.5em 0 0 -.5em;animation:flR var(--t) linear var(--d) infinite;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));-webkit-text-fill-color:initial}
+@keyframes flX{from{transform:translateX(0)}to{transform:translateX(var(--x))}}
+@keyframes flY{0%{transform:translateY(0) scale(.4);opacity:0;animation-timing-function:cubic-bezier(.15,.75,.35,1)}8%{opacity:1}38%{transform:translateY(var(--up)) scale(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}85%{opacity:1}100%{transform:translateY(var(--f)) scale(.9);opacity:0}}
+@keyframes flR{from{transform:rotate(0)}to{transform:rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.fl-fountain{display:none}}
+</style>
 </head>
 <body>
 
@@ -450,6 +460,25 @@ section.dark{background-image:radial-gradient(ellipse at 15% 0%,rgba(22,101,80,.
     var ty=document.getElementById("thankyou"); ty.hidden=false;
     setTimeout(function(){ty.scrollIntoView({behavior:"smooth",block:"start"})},300);
   });
+</script>
+<script>
+(function(){
+var br=document.querySelector('.nav .brand'),sp=br&&br.querySelector('span');
+if(!br||!sp)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+var box=document.createElement('div');box.className='fl-fountain';
+br.style.position='relative';br.appendChild(box);
+var E=['\uD83C\uDF38','\uD83C\uDF3C','\uD83C\uDF3A','\uD83C\uDF37','\uD83C\uDF3B','\uD83D\uDCAE','\uD83C\uDF39'];
+for(var k=0;k<16;k++){
+var d=document.createElement('div');d.className='fl';
+var x=(Math.random()*2-1)*Math.min(115,innerWidth/3.2);
+d.style.cssText='--x:'+x.toFixed(0)+'px;--up:-'+(8+Math.random()*10).toFixed(0)+'px;--f:'+(95+Math.random()*70).toFixed(0)+'px;--t:'+(3+Math.random()*1.4).toFixed(2)+'s;--d:-'+(Math.random()*4).toFixed(2)+'s;--s:'+(13+Math.random()*8).toFixed(0)+'px;--r:'+((Math.random()*2-1)*400).toFixed(0)+'deg';
+d.innerHTML='<i><u>'+E[k%E.length]+'</u></i>';box.appendChild(d);
+}
+function place(){box.style.left=(sp.offsetLeft+sp.offsetWidth/2)+'px';box.style.top=(sp.offsetTop+2)+'px';}
+place();addEventListener('resize',place);addEventListener('load',place);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+})();
 </script>
 </body>
 </html>
