@@ -156,6 +156,9 @@ section.dark{background-image:radial-gradient(ellipse at 15% 0%,rgba(22,101,80,.
 @keyframes flashPill{0%,100%{box-shadow:0 0 0 0 rgba(245,196,81,0),0 0 8px rgba(245,196,81,.25);background:rgba(255,255,255,.07);border-color:rgba(245,196,81,.5)}50%{box-shadow:0 0 0 6px rgba(245,196,81,.22),0 0 26px rgba(245,196,81,.75);background:rgba(245,196,81,.2);border-color:#f5c451}}
 .hero .opb{animation:flashPill 1.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.hero .opb{animation:none}}
+@keyframes flashBtn{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,0),0 0 10px rgba(255,122,0,.35);transform:scale(1);filter:brightness(1)}50%{box-shadow:0 0 0 7px rgba(255,122,0,.25),0 0 28px rgba(255,150,40,.9);transform:scale(1.06);filter:brightness(1.15)}}
+.nav .btn{animation:flashBtn 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.nav .btn{animation:none}}
 </style>
 </head>
 <body>
