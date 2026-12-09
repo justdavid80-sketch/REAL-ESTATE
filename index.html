@@ -145,6 +145,7 @@ footer p{margin-bottom:6px}
   section{padding:42px 0}
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&display=swap">
 <style id="green-bg">
 .hero.dark{background-image:linear-gradient(180deg,rgba(8,24,32,.9) 0%,rgba(8,34,38,.62) 45%,rgba(8,24,32,.94) 100%),url("https://images.unsplash.com/photo-1790685648152-b1b5f9ad0641?fm=jpg&q=70&w=2000&auto=format&fit=crop");background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#081820}
 @media (min-width:900px) and (hover:hover){.hero.dark{background-attachment:scroll,fixed}}
@@ -165,9 +166,15 @@ section.dark{background-image:radial-gradient(ellipse at 15% 0%,rgba(22,101,80,.
 .mentor img{border:3px solid #f5c451;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 6px rgba(245,196,81,.18)}
 .nav .brand{gap:12px}
 .nav .brand-avatar{width:54px;height:54px;border:2px solid #f5c451;box-shadow:0 0 0 3px rgba(245,196,81,.2)}
-.nav .brand span{font-family:Poppins,"Noto Sans Telugu",system-ui,sans-serif;font-size:clamp(1.05rem,4.3vw,1.6rem);font-weight:800;line-height:1.15;letter-spacing:.06em;text-transform:uppercase;color:#fff;-webkit-text-fill-color:#fff;background:none;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.nav .brand span b{color:#e0b23c;-webkit-text-fill-color:#e0b23c;background:none;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1em}
-@media (max-width:600px){.nav .brand span b{display:block;margin-top:2px}}
+.nav .brand span{display:flex;flex-direction:column;align-items:flex-start;font-family:Cinzel,"Noto Serif",Georgia,serif;font-size:clamp(.98rem,3.9vw,1.85rem);font-weight:800;line-height:1.05;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;background:linear-gradient(100deg,#a9780f 0%,#f3d77a 22%,#fff6c9 38%,#e0b23c 54%,#b8860b 78%,#f3d77a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;animation:brandShine 5s linear infinite}
+@keyframes brandShine{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.nav .brand span{animation:none}}
+.nav .brand span b{display:flex;align-items:center;gap:.7em;margin-top:.35em;font-family:Poppins,"Noto Sans Telugu",system-ui,sans-serif;font-size:.4em;font-weight:600;letter-spacing:.5em;text-transform:uppercase;color:#e8f1ee;-webkit-text-fill-color:#e8f1ee;background:none}
+.nav .brand span b::before,.nav .brand span b::after{content:"";height:1px;width:1.6em;background:linear-gradient(90deg,transparent,#e0b23c)}
+.nav .brand span b::after{background:linear-gradient(90deg,#e0b23c,transparent)}
+@media (max-width:600px){.nav .brand span b{display:flex;margin-top:.35em}}
+@media (max-width:420px){.nav{padding-left:12px;padding-right:12px}.nav .brand-avatar{width:42px;height:42px}.nav .brand{gap:9px}}
+@media (max-width:420px){.nav .brand span{font-size:.86rem;letter-spacing:.04em}.nav .brand span b{letter-spacing:.38em}.nav .btn{padding:9px 12px!important;font-size:.78rem!important}}
 </style>
 </head>
 <body>
